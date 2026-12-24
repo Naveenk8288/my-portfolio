@@ -21,9 +21,8 @@ const PHOSPHOR_MEDIA = {
     'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261204_052646_70e44779-a76d-4d71-8b3b-22a0ff0cc17d.png&w=2048&q=85',
 } as const;
 
-/* Exact 2x2 Poster Sheet CSS crop coordinates cycled across Naveena's 7 projects */
-const POSTER_CROPS = [
-  '3.40% 3.51%',
+/* Non-robot 2x2 Poster Sheet fallback crops for projects without custom artwork */
+const POSTER_FALLBACK_CROPS = [
   '96.69% 3.51%',
   '3.40% 94.03%',
   '96.69% 94.03%',
@@ -939,18 +938,27 @@ export default function PhosphorWorkSection() {
                             rel={proj.liveUrl ? 'noopener noreferrer' : undefined}
                             className="group flex items-center justify-between gap-4 rounded-lg border border-[#f2ede6]/20 bg-[#181513] px-4 py-3.5 hover:border-[#ff8a3d] hover:bg-[#22160f] transition-colors"
                           >
-                            <div className="min-w-0">
-                              <div className="flex items-center gap-2.5">
-                                <span className="text-[15px] font-bold uppercase tracking-[-0.02em] text-[#f2ede6] group-hover:text-[#ff8a3d] transition-colors truncate">
-                                  <ScrambleText text={proj.name} hoverScramble />
-                                </span>
-                                <span className="rounded border border-[#f2ede6]/25 px-2 py-0.5 text-[10px] uppercase tracking-[0.06em] text-[#f2ede6]/75 shrink-0">
-                                  {proj.tag}
-                                </span>
+                            <div className="flex items-center gap-3.5 min-w-0">
+                              {proj.screenshot && (
+                                <img
+                                  src={proj.screenshot}
+                                  alt={`${proj.name} preview`}
+                                  className="w-[74px] h-[46px] rounded object-cover object-center border border-[#ff8a3d]/35 shrink-0"
+                                />
+                              )}
+                              <div className="min-w-0">
+                                <div className="flex items-center gap-2.5">
+                                  <span className="text-[15px] font-bold uppercase tracking-[-0.02em] text-[#f2ede6] group-hover:text-[#ff8a3d] transition-colors truncate">
+                                    <ScrambleText text={proj.name} hoverScramble />
+                                  </span>
+                                  <span className="rounded border border-[#f2ede6]/25 px-2 py-0.5 text-[10px] uppercase tracking-[0.06em] text-[#f2ede6]/75 shrink-0">
+                                    {proj.tag}
+                                  </span>
+                                </div>
+                                <p className="mt-1 text-[12px] text-[#f2ede6]/70">
+                                  {proj.description}
+                                </p>
                               </div>
-                              <p className="mt-1 text-[12px] text-[#f2ede6]/70">
-                                {proj.description}
-                              </p>
                             </div>
                             <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#ff8a3d] shrink-0">
                               <span>OPEN LIVE</span>
@@ -1038,12 +1046,21 @@ export default function PhosphorWorkSection() {
                               rel={proj.liveUrl ? 'noopener noreferrer' : undefined}
                               className="flex items-center justify-between gap-3 rounded-lg border border-[#f2ede6]/20 bg-[#181513] px-3.5 py-3"
                             >
-                              <div className="min-w-0">
-                                <div className="text-[13.5px] font-bold uppercase text-[#f2ede6] truncate">
-                                  {proj.name}
-                                </div>
-                                <div className="mt-0.5 text-[11.5px] text-[#f2ede6]/70">
-                                  {proj.description} · {proj.tag}
+                              <div className="flex items-center gap-3 min-w-0">
+                                {proj.screenshot && (
+                                  <img
+                                    src={proj.screenshot}
+                                    alt={`${proj.name} preview`}
+                                    className="w-[62px] h-[40px] rounded object-cover object-center border border-[#ff8a3d]/35 shrink-0"
+                                  />
+                                )}
+                                <div className="min-w-0">
+                                  <div className="text-[13.5px] font-bold uppercase text-[#f2ede6] truncate">
+                                    {proj.name}
+                                  </div>
+                                  <div className="mt-0.5 text-[11.5px] text-[#f2ede6]/70">
+                                    {proj.description} · {proj.tag}
+                                  </div>
                                 </div>
                               </div>
                               <span className="text-[11px] font-bold text-[#ff8a3d] shrink-0">
@@ -1149,22 +1166,33 @@ export default function PhosphorWorkSection() {
                   pointerEvents: Math.abs(offsetCards) > 2.1 ? 'none' : 'auto',
                 }}
               >
-                {/* 960/590 Pixel-Art Retro Poster Card with Naveena's Real Project Overlay */}
+                {/* 960/590 Project Poster Card — custom artwork for LifeLink, DS Demo & Sentrine */}
                 <div
                   className="relative w-full aspect-[960/590] rounded-[12px] border border-[#ff8a3d]/45 bg-[#1a1512] overflow-hidden"
-                  style={{
-                    backgroundImage: `url("${PHOSPHOR_MEDIA.posterSheet}")`,
-                    backgroundSize: '213.333% auto',
-                    backgroundPosition: POSTER_CROPS[idx % POSTER_CROPS.length],
-                    boxShadow: '0 30px 60px -30px rgba(0,0,0,0.85)',
-                  }}
+                  style={
+                    proj.screenshot
+                      ? {
+                          backgroundImage: `url("${proj.screenshot}")`,
+                          backgroundSize: 'cover',
+                          backgroundPosition: 'center top',
+                          boxShadow: '0 30px 60px -30px rgba(0,0,0,0.85)',
+                        }
+                      : {
+                          backgroundImage: `url("${PHOSPHOR_MEDIA.posterSheet}")`,
+                          backgroundSize: '213.333% auto',
+                          backgroundPosition:
+                            POSTER_FALLBACK_CROPS[idx % POSTER_FALLBACK_CROPS.length],
+                          boxShadow: '0 30px 60px -30px rgba(0,0,0,0.85)',
+                        }
+                  }
                 >
-                  {/* Rich bottom-up dark scrim keeping pixel-art scenery aloft while completely hiding baked sheet titles */}
+                  {/* Rich bottom-up dark scrim keeping custom project visuals vivid while text stays crisp */}
                   <div
                     className="absolute inset-0"
                     style={{
-                      background:
-                        'linear-gradient(180deg, rgba(16,12,10,0.34) 0%, rgba(16,10,6,0.58) 42%, rgba(16,11,8,0.96) 68%, #100b08 82%, #100b08 100%)',
+                      background: proj.screenshot
+                        ? 'linear-gradient(180deg, rgba(16,12,10,0.16) 0%, rgba(16,10,6,0.22) 44%, rgba(16,11,8,0.86) 72%, rgba(16,11,8,0.96) 90%, #100b08 100%)'
+                        : 'linear-gradient(180deg, rgba(16,12,10,0.34) 0%, rgba(16,10,6,0.58) 42%, rgba(16,11,8,0.96) 68%, #100b08 82%, #100b08 100%)',
                     }}
                   />
                   <div
