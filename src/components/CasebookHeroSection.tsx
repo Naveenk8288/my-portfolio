@@ -805,14 +805,14 @@ export default function CasebookHeroSection({
       <h1
         key={`chancery-name-${nameAnimKey}`}
         aria-label="Naveena Kanakannanavar"
-        className={`casebook-chancery text-center text-[#fbf2e4] select-none ${
+        className={`casebook-chancery text-center select-none ${
           variant === 'desktop'
             ? 'mt-2.5 w-[392px]'
             : 'mt-2.5 w-full'
         }`}
         style={{
-          textShadow:
-            '0 3px 16px rgba(48, 16, 4, 0.58), 0 0 24px rgba(255, 206, 130, 0.24)',
+          filter:
+            'drop-shadow(0 1px 0 rgba(255, 238, 214, 0.38)) drop-shadow(0 5px 14px rgba(18, 8, 2, 0.45))',
         }}
       >
         <span
@@ -825,7 +825,9 @@ export default function CasebookHeroSection({
             <span
               key={`fn-${idx}`}
               className="cb-chancery-letter"
-              style={{ animationDelay: `${360 + idx * 165}ms` }}
+              style={{
+                animationDelay: `${360 + idx * 165}ms, ${2400 + idx * 75}ms`,
+              }}
             >
               {ch}
             </span>
@@ -841,7 +843,9 @@ export default function CasebookHeroSection({
             <span
               key={`ln-${idx}`}
               className="cb-chancery-letter"
-              style={{ animationDelay: `${1640 + idx * 155}ms` }}
+              style={{
+                animationDelay: `${1640 + idx * 155}ms, ${2950 + idx * 65}ms`,
+              }}
             >
               {ch}
             </span>
