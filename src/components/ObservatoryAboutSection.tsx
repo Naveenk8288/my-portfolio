@@ -1,5 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { PROJECTS } from '../data/projects';
+
+const ABOUT_BG_VIDEO =
+  'https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/sanctum-gate-scroll.mp4';
 
 type AboutTopicId = 'education' | 'experience' | 'focus';
 
@@ -167,6 +170,24 @@ const DARK_BOOK_HEIGHTS = [94, 98, 96, 92, 97, 94, 96, 93, 97, 95, 93];
 
 export default function ObservatoryAboutSection() {
   const [activeTopic, setActiveTopic] = useState<AboutTopicId>('education');
+  const bgVideoRef = useRef<HTMLVideoElement | null>(null);
+
+  // Respect prefers-reduced-motion for the Page 2 background video
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const syncPlayback = () => {
+      const video = bgVideoRef.current;
+      if (!video) return;
+      if (media.matches) {
+        video.pause();
+      } else {
+        video.play().catch(() => {});
+      }
+    };
+    syncPlayback();
+    media.addEventListener('change', syncPlayback);
+    return () => media.removeEventListener('change', syncPlayback);
+  }, []);
 
   // Fill the 11 dark bottom-shelf spines with Naveena's 7 live projects + 4 quiet companion volumes
   const shortSpineLabel = (name: string) => {
@@ -223,12 +244,33 @@ export default function ObservatoryAboutSection() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="relative overflow-hidden py-20 sm:py-28 bg-gradient-to-b from-[#130F2E] via-[#0B0D18] to-[#130F2E]"
+      className="relative overflow-hidden py-20 sm:py-28 bg-[#090B14]"
     >
-      {/* Subtle warm ambient wall glow from the study lamp */}
+      {/* Full-bleed looping background video for Page 2 — centered & scaled cleanly onto the Sanctum Gate archway so no baked website text from the top/bottom edges of the clip appears */}
+      <video
+        ref={bgVideoRef}
+        src={ABOUT_BG_VIDEO}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center scale-[1.45]"
+      />
+
+      {/* Smooth top & bottom edge fades masking out clip borders while keeping the glowing Sanctum Gate vivid in the center */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-16 left-1/2 -translate-x-1/2 w-[780px] h-[420px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(232,178,96,0.1)_0%,rgba(44,58,118,0.08)_48%,transparent_75%)] blur-2xl"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'linear-gradient(180deg, #130F2E 0%, rgba(19,15,46,0.92) 12%, rgba(9,11,20,0.22) 34%, rgba(9,11,20,0.18) 64%, rgba(11,9,8,0.92) 88%, #0b0908 100%)',
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(9,11,20,0.05)_0%,rgba(9,11,20,0.45)_100%)]"
       />
 
       <div className="relative z-10 max-w-[1160px] mx-auto px-5 sm:px-10">
@@ -236,11 +278,11 @@ export default function ObservatoryAboutSection() {
         <div className="max-w-2xl mb-12 sm:mb-16">
           <h2
             id="about-heading"
-            className="text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.08] tracking-tight text-[#F2EFFF]"
+            className="text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.08] tracking-tight text-[#F2EFFF] drop-shadow-[0_2px_16px_rgba(0,0,0,0.75)]"
           >
             I build websites and care how they feel.
           </h2>
-          <p className="mt-5 text-base sm:text-lg leading-relaxed text-[#A8A2D0] max-w-[52ch]">
+          <p className="mt-5 text-base sm:text-lg leading-relaxed text-[#E4DFFF]/90 max-w-[52ch] drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]">
             I'm studying AIML in my second year of engineering. Outside class I
             build websites and design how they look, from a blood donation site
             to a game.
@@ -605,10 +647,10 @@ export default function ObservatoryAboutSection() {
                   key={topicId}
                   onMouseEnter={() => setActiveTopic(topicId)}
                   onClick={() => setActiveTopic(topicId)}
-                  className={`rounded-2xl p-6 transition-colors border cursor-pointer ${
+                  className={`rounded-2xl p-6 transition-colors border cursor-pointer backdrop-blur-md ${
                     isSelected
-                      ? 'bg-[#171625] border-[#D4A45A]/75 shadow-[0_12px_36px_rgba(0,0,0,0.45)]'
-                      : 'bg-[#121122]/80 border-[#2E2860] hover:border-[#B98B4D]/45'
+                      ? 'bg-[#171625]/82 border-[#D4A45A]/75 shadow-[0_12px_36px_rgba(0,0,0,0.5)]'
+                      : 'bg-[#121122]/68 border-[#2E2860]/85 hover:border-[#B98B4D]/55'
                   }`}
                 >
                   <dt className="inline-flex items-center gap-2 text-sm font-semibold text-[#F1D294] mb-2">
