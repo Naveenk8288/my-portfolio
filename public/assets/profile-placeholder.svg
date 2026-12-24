@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Naveena Kanakannanavar initials NK">
+  <defs>
+    <radialGradient id="marigoldGlow" cx="32%" cy="26%" r="76%">
+      <stop offset="0%" stop-color="#FFD06B" />
+      <stop offset="55%" stop-color="#FFB833" />
+      <stop offset="100%" stop-color="#F2A318" />
+    </radialGradient>
+  </defs>
+  <rect width="240" height="240" rx="120" fill="url(#marigoldGlow)" />
+  <circle cx="120" cy="120" r="112" fill="none" stroke="#1B1640" stroke-opacity="0.08" stroke-width="2" />
+  <text
+    x="50%"
+    y="53%"
+    text-anchor="middle"
+    dominant-baseline="middle"
+    fill="#1B1640"
+    font-family="'Bricolage Grotesque', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+    font-size="84"
+    font-weight="800"
+    letter-spacing="-3"
+  >NK</text>
+</svg>
