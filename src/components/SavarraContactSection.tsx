@@ -741,10 +741,10 @@ export default function SavarraContactSection() {
         ref={darkStageRef}
         className="relative w-full min-h-[92vh] sm:min-h-[96vh] bg-[#120c07] overflow-hidden flex flex-col justify-between"
       >
-        {/* Seamless subtle top transition from Services cream into dark campfire umber */}
+        {/* Seamless subtle top blend from Services (#130F2E -> #120c07) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-16 z-10 bg-gradient-to-b from-[#120c07] via-[#120c07]/60 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-20 z-10 bg-gradient-to-b from-[#130F2E] via-[#130F2E]/45 to-transparent"
         />
 
         {/* Full-Bleed WebGL Vertical-Slat Canvas (Growing Acacias + Walking Giraffes + Flying Egrets) */}
