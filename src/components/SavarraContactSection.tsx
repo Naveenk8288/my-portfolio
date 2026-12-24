@@ -9,12 +9,37 @@ import {
 } from '../utils/slatRenderer';
 
 /* ============================================================================
-   0. Social Profile Links (Universal Links open the native LinkedIn / GitHub app
-      on mobile devices when installed, or open in a new tab on desktop)
+   0. Social Profile Links (App Links / Android Intents open the native
+      LinkedIn, GitHub & Instagram apps on mobile when installed, or open in a
+      new browser tab on desktop)
    ============================================================================ */
 // Paste Naveena Kanakannanavar's exact LinkedIn profile URL (e.g. https://www.linkedin.com/in/your-handle/) below:
 const LINKEDIN_URL = 'https://www.linkedin.com/';
 const GITHUB_URL = 'https://github.com/naveenk8288';
+// Paste Naveena Kanakannanavar's exact Instagram profile URL (e.g. https://www.instagram.com/your-handle/) below:
+const INSTAGRAM_URL = 'https://www.instagram.com/';
+
+/**
+ * Opens the native app directly on Android via an Intent URL with automatic
+ * web fallback (zero error popups if uninstalled), hands off cleanly via
+ * Apple Universal Links on iOS, and opens in a new tab on desktop.
+ */
+function handleOpenSocialApp(
+  e: ReactMouseEvent<HTMLAnchorElement>,
+  webUrl: string,
+  androidPackage: string,
+) {
+  if (typeof navigator === 'undefined') return;
+  const ua = navigator.userAgent || '';
+  if (/android/i.test(ua)) {
+    e.preventDefault();
+    const cleanHostPath = webUrl.replace(/^https?:\/\//i, '');
+    const intentUrl = `intent://${cleanHostPath}#Intent;package=${androidPackage};scheme=https;S.browser_fallback_url=${encodeURIComponent(
+      webUrl,
+    )};end`;
+    window.location.href = intentUrl;
+  }
+}
 
 /* ============================================================================
    1. Exact Higgsfield / CloudFront Visual Assets (Savarra §5)
@@ -758,8 +783,8 @@ export default function SavarraContactSection() {
 
         {/* Main 1440-proportioned Asymmetric Editorial Frame */}
         <div className="relative z-10 max-w-[1380px] w-full mx-auto px-6 sm:px-12 pt-16 sm:pt-24 pb-12 flex-1 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-12 lg:gap-8">
-          {/* Left Monumental Heading + Exact Contact Copy + Ember/Umber LinkedIn & GitHub Pills */}
-          <div className="max-w-[560px] pt-2 lg:pt-10 lg:pl-[148px]">
+          {/* Left Monumental Heading + Exact Contact Copy + Ember/Umber LinkedIn, GitHub & Instagram Pills */}
+          <div className="max-w-[600px] pt-2 lg:pt-10 lg:pl-[124px]">
             <span className="savarra-dots text-[11.5px] tracking-[0.08em] uppercase text-[#3a2618]">
               GET IN TOUCH
             </span>
@@ -776,16 +801,19 @@ export default function SavarraContactSection() {
               Open to hackathons, collaborations and website projects.
             </p>
 
-            {/* Primary Contact Buttons — opens LinkedIn & GitHub app / web in new tab */}
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            {/* Primary Contact Buttons — opens LinkedIn, GitHub & Instagram apps on click */}
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href={LINKEDIN_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Open LinkedIn"
+                aria-label="Open LinkedIn app"
+                onClick={(e) =>
+                  handleOpenSocialApp(e, LINKEDIN_URL, 'com.linkedin.android')
+                }
                 onMouseMove={magnetic.onMouseMove}
                 onMouseLeave={magnetic.onMouseLeave}
-                className="inline-flex items-center justify-center gap-2.5 h-[46px] px-7 rounded-full bg-[#c9926a] hover:bg-[#b87f56] text-[#120c07] text-[12px] tracking-[0.06em] uppercase transition-colors"
+                className="inline-flex items-center justify-center gap-2 h-[46px] px-6 rounded-full bg-[#c9926a] hover:bg-[#b87f56] text-[#120c07] text-[12px] tracking-[0.06em] uppercase transition-colors"
               >
                 <span>LINKEDIN</span>
                 <span aria-hidden="true">↗</span>
@@ -796,11 +824,44 @@ export default function SavarraContactSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Open Naveena Kanakannanavar's GitHub profile"
+                onClick={(e) =>
+                  handleOpenSocialApp(e, GITHUB_URL, 'com.github.android')
+                }
                 onMouseMove={magnetic.onMouseMove}
                 onMouseLeave={magnetic.onMouseLeave}
-                className="inline-flex items-center justify-center gap-2.5 h-[46px] px-7 rounded-full bg-[#1c120a] hover:bg-[#3a2618] text-[#f0e2d4] text-[12px] tracking-[0.06em] uppercase transition-colors"
+                className="inline-flex items-center justify-center gap-2 h-[46px] px-6 rounded-full bg-[#1c120a] hover:bg-[#3a2618] text-[#f0e2d4] text-[12px] tracking-[0.06em] uppercase transition-colors"
               >
                 <span>GITHUB</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open Instagram app"
+                onClick={(e) =>
+                  handleOpenSocialApp(e, INSTAGRAM_URL, 'com.instagram.android')
+                }
+                onMouseMove={magnetic.onMouseMove}
+                onMouseLeave={magnetic.onMouseLeave}
+                className="inline-flex items-center justify-center gap-2 h-[46px] px-6 rounded-full border-[1.5px] border-[#1c120a] bg-transparent hover:bg-[#1c120a] text-[#1c120a] hover:text-[#f0e2d4] text-[12px] tracking-[0.06em] uppercase transition-colors"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  className="w-4 h-4 shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.9"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                </svg>
+                <span>INSTAGRAM</span>
                 <span aria-hidden="true">↗</span>
               </a>
             </div>
@@ -816,6 +877,9 @@ export default function SavarraContactSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Connect on LinkedIn"
+                onClick={(e) =>
+                  handleOpenSocialApp(e, LINKEDIN_URL, 'com.linkedin.android')
+                }
                 className="savarra-card group relative block w-full aspect-[408/275] lg:aspect-auto lg:absolute lg:left-[0px] lg:top-[18px] lg:w-[372px] lg:h-[252px] z-[3] overflow-hidden shadow-[0_12px_32px_rgba(60,35,15,0.24)]"
                 style={{
                   backgroundImage: `url("${SAVARRA_ASSETS.cards}")`,
@@ -850,6 +914,9 @@ export default function SavarraContactSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="View Naveena Kanakannanavar's GitHub profile"
+                onClick={(e) =>
+                  handleOpenSocialApp(e, GITHUB_URL, 'com.github.android')
+                }
                 className="savarra-card group relative block w-[82%] ml-auto sm:w-full aspect-[275/182] lg:aspect-auto lg:absolute lg:left-[388px] lg:top-[64px] lg:w-[264px] lg:h-[176px] z-[2] overflow-hidden shadow-[0_12px_32px_rgba(60,35,15,0.22)]"
                 style={{
                   backgroundImage: `url("${SAVARRA_ASSETS.cards}")`,
@@ -878,14 +945,15 @@ export default function SavarraContactSection() {
                 </span>
               </a>
 
-              {/* Card 3: Lower-Right (Explore All Seven Websites) */}
+              {/* Card 3: Lower-Right (Instagram App Link) */}
               <a
-                href="#work"
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToSection('work');
-                }}
-                aria-label="Explore all seven websites built by Naveena"
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open Instagram app"
+                onClick={(e) =>
+                  handleOpenSocialApp(e, INSTAGRAM_URL, 'com.instagram.android')
+                }
                 className="savarra-card group relative block w-full sm:col-span-2 aspect-[409/203] lg:aspect-auto lg:absolute lg:left-[286px] lg:top-[258px] lg:w-[374px] lg:h-[192px] z-[2] overflow-hidden shadow-[0_12px_32px_rgba(60,35,15,0.24)]"
                 style={{
                   backgroundImage: `url("${SAVARRA_ASSETS.cards}")`,
@@ -900,10 +968,10 @@ export default function SavarraContactSection() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#120c07]/80 via-[#120c07]/20 to-transparent" />
                 <div className="absolute left-5 bottom-4 right-16 text-[#f0e2d4]">
                   <div className="text-[12px] tracking-[0.08em] uppercase">
-                    SEVEN WEBSITES
+                    INSTAGRAM
                   </div>
                   <div className="savarra-body mt-0.5 text-xs text-[#f0e2d4]/80">
-                    Jump back to Work section
+                    Open Instagram app &amp; connect
                   </div>
                 </div>
                 <span

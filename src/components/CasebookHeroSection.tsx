@@ -334,6 +334,7 @@ export default function CasebookHeroSection({
     to: number;
   } | null>(null);
   const [entryKey, setEntryKey] = useState(0);
+  const [nameAnimKey, setNameAnimKey] = useState(0);
   const [bannerFading, setBannerFading] = useState(false);
   const [bannerText, setBannerText] = useState(HERO_CHAPTERS[0].banner);
   const [isStacked, setIsStacked] = useState(false);
@@ -795,6 +796,60 @@ export default function CasebookHeroSection({
     const redString = buildStringSvg(chapter.stringPoints, chapter.closedString);
     return { cardPos, clipPos, photoAPos, photoBPos, cutoutPos, pins, redString };
   }, [chapter]);
+
+  // Slow-motion letter-by-letter Apple Chancery signature directly beneath the portrait photo
+  const renderChanceryName = (variant: 'desktop' | 'mobile') => {
+    const firstName = Array.from('Naveena');
+    const lastName = Array.from('Kanakannanavar');
+    return (
+      <h1
+        key={`chancery-name-${nameAnimKey}`}
+        aria-label="Naveena Kanakannanavar"
+        className={`casebook-chancery text-center text-[#fbf2e4] select-none ${
+          variant === 'desktop'
+            ? 'mt-2.5 w-[392px]'
+            : 'mt-2.5 w-full'
+        }`}
+        style={{
+          textShadow:
+            '0 3px 16px rgba(48, 16, 4, 0.58), 0 0 24px rgba(255, 206, 130, 0.24)',
+        }}
+      >
+        <span
+          aria-hidden="true"
+          className={`block font-normal leading-[1.08] tracking-[0.02em] ${
+            variant === 'desktop' ? 'text-[54px]' : 'text-[clamp(32px,9vw,46px)]'
+          }`}
+        >
+          {firstName.map((ch, idx) => (
+            <span
+              key={`fn-${idx}`}
+              className="cb-chancery-letter"
+              style={{ animationDelay: `${360 + idx * 165}ms` }}
+            >
+              {ch}
+            </span>
+          ))}
+        </span>
+        <span
+          aria-hidden="true"
+          className={`block font-normal leading-[1.12] tracking-[0.012em] mt-0.5 whitespace-nowrap ${
+            variant === 'desktop' ? 'text-[37px]' : 'text-[clamp(23px,6.4vw,34px)]'
+          }`}
+        >
+          {lastName.map((ch, idx) => (
+            <span
+              key={`ln-${idx}`}
+              className="cb-chancery-letter"
+              style={{ animationDelay: `${1640 + idx * 155}ms` }}
+            >
+              {ch}
+            </span>
+          ))}
+        </span>
+      </h1>
+    );
+  };
 
   // Shared 3D Book Stage element
   const bookStageMarkup = (
@@ -1579,21 +1634,9 @@ export default function CasebookHeroSection({
                 transform: `scale(${frameScale})`,
               }}
             >
-              {/* Title (Top-Left, Source Serif 4 Black — Naveena's Real Name, clear of 3D book) */}
-              <h1
-                aria-label="Naveena Kanakannanavar"
-                className="casebook-serif cb-intro-title absolute left-[56px] top-[24px] text-[58px] font-black leading-[0.94] tracking-[0.008em] text-[#f7efe4]"
-                style={{ textShadow: '0 2px 14px rgba(60,20,4,0.38)' }}
-              >
-                <span className="block">Naveena</span>
-                <span className="block text-[35px] mt-1.5 tracking-[-0.005em]">
-                  Kanakannanavar
-                </span>
-              </h1>
-
-              {/* Left Portrait: Slow-Motion Hand-Drawn Sketch -> Smoothly Appearing Real Photo */}
+              {/* Left Portrait + Slow-Motion Letter-by-Letter Apple Chancery Name Beneath Photo */}
               <div
-                className="absolute left-[68px] top-[186px] w-[320px] h-[440px]"
+                className="absolute left-[68px] top-[58px] w-[320px]"
                 style={{
                   filter: 'drop-shadow(0 18px 30px rgba(50,18,4,0.32))',
                 }}
@@ -1601,8 +1644,11 @@ export default function CasebookHeroSection({
                 <SketchPortraitReveal
                   src={portraitSrc}
                   alt="Professional studio portrait of Naveena Kanakannanavar"
-                  className="w-full h-full"
+                  className="w-[320px]"
+                  frameClassName="h-[416px]"
                   startDelayMs={420}
+                  belowPhotoSlot={renderChanceryName('desktop')}
+                  onReplay={() => setNameAnimKey((n) => n + 1)}
                 />
               </div>
 
@@ -1740,14 +1786,19 @@ export default function CasebookHeroSection({
       ) : (
         /* ==================== STACKED TABLET & MOBILE LAYOUT (<= 820px) ==================== */
         <div className="relative z-10 flex flex-col justify-center min-h-[100svh] px-[clamp(16px,5vw,40px)] pt-[82px] pb-[clamp(24px,4vh,40px)]">
-          <h1
-            aria-label="Naveena Kanakannanavar"
-            className="casebook-serif text-[clamp(34px,9.4vw,64px)] font-black leading-[0.98] tracking-[0.012em] text-[#f7efe4]"
-            style={{ textShadow: '0 2px 14px rgba(60,20,4,0.35)' }}
-          >
-            <span className="block">Naveena</span>
-            <span className="block text-[0.72em] mt-1">Kanakannanavar</span>
-          </h1>
+          {/* Portrait centered with Apple Chancery slow-motion name directly at bottom of photo */}
+          <div className="flex flex-col items-center">
+            <div className="w-[152px] sm:w-[192px] aspect-[320/416]">
+              <SketchPortraitReveal
+                src={portraitSrc}
+                alt="Professional studio portrait of Naveena Kanakannanavar"
+                className="w-full h-full"
+                startDelayMs={350}
+                compact
+              />
+            </div>
+            {renderChanceryName('mobile')}
+          </div>
 
           {/* Scaled 3D Book Stage */}
           <div
@@ -1768,26 +1819,14 @@ export default function CasebookHeroSection({
             </div>
           </div>
 
-          {/* Portrait (Slow-Motion Sketch -> Photo) + Hero Copy Row */}
-          <div className="mt-3 flex items-start gap-3.5">
-            <div className="w-[104px] sm:w-[152px] shrink-0 aspect-[320/416]">
-              <SketchPortraitReveal
-                src={portraitSrc}
-                alt="Professional studio portrait of Naveena Kanakannanavar"
-                className="w-full h-full"
-                startDelayMs={350}
-                compact
-              />
-            </div>
-
-            <div
-              aria-live="polite"
-              className="min-w-0 text-[13.2px] sm:text-[15.5px] leading-[1.45] text-[#f8ede2] pt-1"
-              style={{ textShadow: '0 1px 6px rgba(60,20,4,0.35)' }}
-            >
-              <p>{chapter.copyP1}</p>
-              <p className="mt-2 text-[#f8ede2]/90">{chapter.copyP2}</p>
-            </div>
+          {/* Hero Copy Row */}
+          <div
+            aria-live="polite"
+            className="mt-3 text-[13.5px] sm:text-[15.5px] leading-[1.48] text-[#f8ede2]"
+            style={{ textShadow: '0 1px 6px rgba(60,20,4,0.35)' }}
+          >
+            <p>{chapter.copyP1}</p>
+            <p className="mt-2 text-[#f8ede2]/90">{chapter.copyP2}</p>
           </div>
 
           {/* Mobile Gamepad Controls + Hero CTAs */}

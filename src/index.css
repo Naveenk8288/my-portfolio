@@ -212,7 +212,7 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   Second Page: Observatory Porthole, Twinkling Stars & Bookshelf Spines
+   Second Page: Star Atlas Shelf — Observatory Porthole, Brass Lamp & 3D Books
    -------------------------------------------------------------------------- */
 .observatory-porthole {
   background: linear-gradient(145deg, #3A271B 0%, #1C130E 48%, #543A24 100%);
@@ -233,24 +233,168 @@ body {
 }
 
 .shelf-book {
-  transition: transform 0.32s var(--ease-out-expo), filter 0.25s ease;
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.3s ease,
+    box-shadow 0.35s ease;
   transform-origin: bottom center;
 }
 
 .shelf-book:hover,
 .shelf-book:focus-visible,
 .shelf-book.is-raised {
-  transform: translateY(-9px);
+  transform: translateY(-22px);
   filter: brightness(1.08);
-  z-index: 5;
+  box-shadow:
+    inset 0 2px 6px rgba(255, 255, 255, 0.6),
+    0 18px 34px rgba(0, 0, 0, 0.72),
+    0 0 18px rgba(255, 224, 165, 0.22);
+  z-index: 8;
+}
+
+.shelf-book-dark {
+  transition:
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.28s ease;
+  transform-origin: bottom center;
+}
+
+.shelf-book-dark:hover,
+.shelf-book-dark:focus-visible {
+  transform: translateY(-10px);
+  filter: brightness(1.25);
+  z-index: 6;
 }
 
 .shelf-spine-text {
   writing-mode: vertical-rl;
-  text-orientation: mixed;
+  text-orientation: upright;
+  letter-spacing: 0.16em;
   overflow: hidden;
   max-height: 76%;
   white-space: nowrap;
+}
+
+@keyframes saPreviewRise {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 16px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.sa-preview-card {
+  animation: saPreviewRise 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes saCaptionIn {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sa-caption-in {
+  animation: saCaptionIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.sa-book-3d-stage {
+  perspective: 1500px;
+}
+
+@keyframes saPullOut {
+  0% {
+    opacity: 0.4;
+    transform: translate3d(0, 28px, -110px) rotateY(-74deg) scale(0.78);
+  }
+  55% {
+    opacity: 1;
+    transform: translate3d(0, -6px, 24px) rotateY(-24deg) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 40px) rotateY(-14deg) scale(1);
+  }
+}
+
+@keyframes saReturnCover {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 36px) rotateY(-18deg) scale(1);
+  }
+  55% {
+    opacity: 1;
+    transform: translate3d(0, 8px, -10px) rotateY(-38deg) scale(0.92);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 34px, -120px) rotateY(-78deg) scale(0.76);
+  }
+}
+
+@keyframes saSpreadUnfold {
+  0% {
+    opacity: 0;
+    transform: scale(0.88) rotateX(6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotateX(0deg);
+  }
+}
+
+@keyframes saLeftLeafSwing {
+  0% {
+    transform: rotateY(42deg);
+    opacity: 0.55;
+  }
+  100% {
+    transform: rotateY(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes saRightLeafSwing {
+  0% {
+    transform: rotateY(-36deg);
+    opacity: 0.55;
+  }
+  100% {
+    transform: rotateY(0deg);
+    opacity: 1;
+  }
+}
+
+.sa-cover-pulling {
+  transform-style: preserve-3d;
+  animation: saPullOut 440ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.sa-cover-closing {
+  transform-style: preserve-3d;
+  animation: saReturnCover 440ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.sa-spread-open {
+  transform-style: preserve-3d;
+  animation: saSpreadUnfold 460ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.sa-spread-left {
+  transform-origin: right center;
+  animation: saLeftLeafSwing 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.sa-spread-right {
+  transform-origin: left center;
+  animation: saRightLeafSwing 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* --------------------------------------------------------------------------
@@ -269,6 +413,41 @@ body {
 .casebook-section .casebook-hand,
 .casebook-section .casebook-hand * {
   font-family: 'Caveat', cursive;
+}
+
+.casebook-section .casebook-chancery,
+.casebook-section .casebook-chancery * {
+  font-family:
+    'Apple Chancery',
+    'Charm',
+    'Snell Roundhand',
+    'Brush Script MT',
+    'URW Chancery L',
+    cursive;
+}
+
+@keyframes cbChanceryLetterIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) rotate(-6deg) scale(0.86);
+    filter: blur(5px);
+  }
+  60% {
+    opacity: 0.96;
+    transform: translate3d(0, -2px, 0) rotate(0.8deg) scale(1.02);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    filter: blur(0px);
+  }
+}
+
+.cb-chancery-letter {
+  display: inline-block;
+  animation: cbChanceryLetterIn 1250ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity, filter;
 }
 
 .cb-book,
@@ -853,12 +1032,26 @@ body {
   .cb-leaf-back,
   .cb-copy-rise,
   .cb-intro-title,
+  .cb-chancery-letter,
   .cb-intro-stage,
   .cb-cover-swing,
   .cb-right-page-sink,
   .cb-block-settle,
-  .cb-item-note:hover {
+  .cb-item-note:hover,
+  .sa-preview-card,
+  .sa-caption-in,
+  .sa-cover-pulling,
+  .sa-cover-closing,
+  .sa-spread-open,
+  .sa-spread-left,
+  .sa-spread-right {
     animation: none !important;
+  }
+
+  .cb-chancery-letter {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
   }
 
   .cb-item-photo,

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import type { ReactNode } from 'react';
 import { RotateCcw } from 'lucide-react';
 
 interface Stroke {
@@ -19,6 +20,12 @@ interface SketchPortraitRevealProps {
   startDelayMs?: number;
   /** Compact variant for mobile stacked layout */
   compact?: boolean;
+  /** Optional explicit height class for the portrait arch frame */
+  frameClassName?: string;
+  /** Optional signature / name rendered immediately beneath the portrait photo */
+  belowPhotoSlot?: ReactNode;
+  /** Optional callback fired when user clicks "Replay sketch" */
+  onReplay?: () => void;
 }
 
 const CANVAS_W = 320;
@@ -596,6 +603,9 @@ export default function SketchPortraitReveal({
   className = '',
   startDelayMs = 450,
   compact = false,
+  frameClassName = 'h-full',
+  belowPhotoSlot,
+  onReplay,
 }: SketchPortraitRevealProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const dataRef = useRef<{
@@ -612,7 +622,8 @@ export default function SketchPortraitReveal({
     setPhotoProgress(0);
     setPhaseLabel('sketching');
     setReplayNonce((n) => n + 1);
-  }, []);
+    onReplay?.();
+  }, [onReplay]);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -838,7 +849,7 @@ export default function SketchPortraitReveal({
   return (
     <div className={`relative flex flex-col items-center ${className}`}>
       <div
-        className="relative w-full h-full rounded-t-[160px] rounded-b-[28px] overflow-hidden border border-[#f6ece0]/30 bg-[#ebd8b9]"
+        className={`relative w-full ${frameClassName} rounded-t-[160px] rounded-b-[28px] overflow-hidden border border-[#f6ece0]/30 bg-[#ebd8b9]`}
         style={{
           WebkitMaskImage: compact
             ? 'linear-gradient(#000 84%, transparent 100%)'
@@ -887,9 +898,12 @@ export default function SketchPortraitReveal({
         )}
       </div>
 
-      {/* Subtle status / replay caption below portrait */}
+      {/* Optional Apple Chancery animated name directly beneath the portrait photo */}
+      {belowPhotoSlot}
+
+      {/* Subtle status / replay caption below portrait & name */}
       {!compact && (
-        <div className="mt-1.5 flex items-center gap-2 text-[11px] font-semibold tracking-[0.06em] uppercase text-[#f6ece0]/80">
+        <div className="mt-2 flex items-center gap-2 text-[11px] font-semibold tracking-[0.06em] uppercase text-[#f6ece0]/80">
           {phaseLabel === 'sketching' && (
             <span className="inline-flex items-center gap-1.5">
               <span className="h-1.5 w-1.5 rounded-full bg-[#FFB833] animate-pulse" />
