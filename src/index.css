@@ -28,10 +28,27 @@ html {
   scroll-padding-top: 5.5rem;
 }
 
+/* Cross-device (Android / iOS / macOS Safari & Chrome) hardening */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Mobile browsers with dynamic toolbars: use the small viewport so nothing is cut off */
+@supports (min-height: 100svh) {
+  .min-h-screen {
+    min-height: 100svh;
+  }
+}
+
 body {
   margin: 0;
   background-color: var(--bg);
   color: var(--text);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  overflow-x: hidden; /* fallback for Safari < 16 */
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
