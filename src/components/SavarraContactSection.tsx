@@ -53,6 +53,12 @@ function higgsImg(filename: string, w = 2048) {
   )}&w=${w}&q=90`;
 }
 
+const CONTACT_APP_IMAGES = {
+  linkedin: './assets/contact-linkedin.jpg',
+  github: './assets/contact-github.jpg',
+  instagram: './assets/contact-instagram.jpg',
+} as const;
+
 const SAVARRA_ASSETS = {
   herd: `${CF}hf_20261127_075332_3402758d-81b7-4c2f-a15e-4af2c1d39f3b.mp4`,
   grow: `${CF}hf_20261127_075342_e4d5673d-dce5-4f3a-bbf6-b954479997e2.mp4`,
@@ -61,7 +67,6 @@ const SAVARRA_ASSETS = {
   hills: higgsImg('hf_20261127_090756_1f4f07e2-2ea7-49d7-b623-a0587dd288f5.png'),
   huts: higgsImg('hf_20261127_090801_6b5e67c6-077f-4ba6-9179-86abaebda375.png'),
   cloud: higgsImg('hf_20261127_090805_2a28cc34-c9b1-448e-aba8-6abc89cc2de6.png'),
-  cards: higgsImg('hf_20261127_075144_175f1302-11c1-4f72-b7ef-35320b7d50e1.png'),
 } as const;
 
 /* ============================================================================
@@ -867,11 +872,11 @@ export default function SavarraContactSection() {
             </div>
           </div>
 
-          {/* Right Savarra 3-Card Asymmetric Cluster (2x2 Higgsfield Sheet Crops + White Ring Arrows) */}
+          {/* Right Savarra 3-Card Asymmetric Cluster (Real LinkedIn, GitHub & Instagram App Photos) */}
           <div className="w-full lg:w-[660px] shrink-0">
             {/* Desktop Overlapping Mockup Layout / Mobile Clean Responsive Stack */}
             <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:block lg:h-[520px] gap-4">
-              {/* Card 1: Top-Center-Left (LinkedIn) */}
+              {/* Card 1: Top-Center-Left (LinkedIn Real App Photo) */}
               <a
                 href={LINKEDIN_URL}
                 target="_blank"
@@ -882,16 +887,16 @@ export default function SavarraContactSection() {
                 }
                 className="savarra-card group relative block w-full aspect-[408/275] lg:aspect-auto lg:absolute lg:left-[0px] lg:top-[18px] lg:w-[372px] lg:h-[252px] z-[3] overflow-hidden shadow-[0_12px_32px_rgba(60,35,15,0.24)]"
                 style={{
-                  backgroundImage: `url("${SAVARRA_ASSETS.cards}")`,
-                  backgroundSize: '204% 204%',
-                  backgroundPosition: '1% 1%',
+                  backgroundImage: `url("${CONTACT_APP_IMAGES.linkedin}")`,
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center 35%',
                   transform: isMobile
                     ? undefined
                     : `translate3d(${((1 - c1P) * 140).toFixed(1)}px, ${((1 - c1P) * 58).toFixed(1)}px, 0) rotate(${((1 - c1P) * 6).toFixed(2)}deg)`,
                   opacity: isMobile ? 1 : 0.25 + c1P * 0.75,
                 }}
               >
-                <div className="absolute inset-0 bg-gradient-to-t from-[#120c07]/75 via-[#120c07]/15 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#120c07]/85 via-[#120c07]/22 to-transparent" />
                 <div className="absolute left-5 bottom-4 right-16 text-[#f0e2d4]">
                   <div className="text-[12px] tracking-[0.08em] uppercase">
                     LINKEDIN
@@ -908,7 +913,7 @@ export default function SavarraContactSection() {
                 </span>
               </a>
 
-              {/* Card 2: Top-Right (GitHub) */}
+              {/* Card 2: Top-Right (GitHub Real App Photo) */}
               <a
                 href={GITHUB_URL}
                 target="_blank"
@@ -919,16 +924,16 @@ export default function SavarraContactSection() {
                 }
                 className="savarra-card group relative block w-[82%] ml-auto sm:w-full aspect-[275/182] lg:aspect-auto lg:absolute lg:left-[388px] lg:top-[64px] lg:w-[264px] lg:h-[176px] z-[2] overflow-hidden shadow-[0_12px_32px_rgba(60,35,15,0.22)]"
                 style={{
-                  backgroundImage: `url("${SAVARRA_ASSETS.cards}")`,
-                  backgroundSize: '204% 204%',
-                  backgroundPosition: '99% 1%',
+                  backgroundImage: `url("${CONTACT_APP_IMAGES.github}")`,
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center 32%',
                   transform: isMobile
                     ? undefined
                     : `translate3d(${((1 - c2P) * 165).toFixed(1)}px, ${((1 - c2P) * 44).toFixed(1)}px, 0) rotate(${((1 - c2P) * -7).toFixed(2)}deg)`,
                   opacity: isMobile ? 1 : 0.25 + c2P * 0.75,
                 }}
               >
-                <div className="absolute inset-0 bg-gradient-to-t from-[#120c07]/75 via-[#120c07]/15 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#120c07]/85 via-[#120c07]/22 to-transparent" />
                 <div className="absolute left-4 bottom-3.5 right-14 text-[#f0e2d4]">
                   <div className="text-[11.5px] tracking-[0.08em] uppercase">
                     GITHUB
@@ -945,7 +950,7 @@ export default function SavarraContactSection() {
                 </span>
               </a>
 
-              {/* Card 3: Lower-Right (Instagram App Link) */}
+              {/* Card 3: Lower-Right (Instagram Real App Photo) */}
               <a
                 href={INSTAGRAM_URL}
                 target="_blank"
@@ -956,21 +961,27 @@ export default function SavarraContactSection() {
                 }
                 className="savarra-card group relative block w-full sm:col-span-2 aspect-[409/203] lg:aspect-auto lg:absolute lg:left-[286px] lg:top-[258px] lg:w-[374px] lg:h-[192px] z-[2] overflow-hidden shadow-[0_12px_32px_rgba(60,35,15,0.24)]"
                 style={{
-                  backgroundImage: `url("${SAVARRA_ASSETS.cards}")`,
-                  backgroundSize: '204% 204%',
-                  backgroundPosition: '1% 99%',
+                  backgroundImage: `url("${CONTACT_APP_IMAGES.instagram}")`,
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center 26%',
                   transform: isMobile
                     ? undefined
                     : `translate3d(${((1 - c3P) * 185).toFixed(1)}px, ${((1 - c3P) * 72).toFixed(1)}px, 0) rotate(${((1 - c3P) * 5.5).toFixed(2)}deg)`,
                   opacity: isMobile ? 1 : 0.25 + c3P * 0.75,
                 }}
               >
-                <div className="absolute inset-0 bg-gradient-to-t from-[#120c07]/80 via-[#120c07]/20 to-transparent" />
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background:
+                      'linear-gradient(180deg, rgba(18,12,7,0.06) 0%, rgba(18,12,7,0.22) 45%, rgba(18,12,7,0.86) 76%, rgba(18,12,7,0.96) 100%)',
+                  }}
+                />
                 <div className="absolute left-5 bottom-4 right-16 text-[#f0e2d4]">
-                  <div className="text-[12px] tracking-[0.08em] uppercase">
+                  <div className="text-[12px] tracking-[0.08em] uppercase drop-shadow-[0_1px_6px_rgba(0,0,0,0.65)]">
                     INSTAGRAM
                   </div>
-                  <div className="savarra-body mt-0.5 text-xs text-[#f0e2d4]/80">
+                  <div className="savarra-body mt-0.5 text-xs text-[#f0e2d4]/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.65)]">
                     Open Instagram app &amp; connect
                   </div>
                 </div>
