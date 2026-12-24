@@ -4,7 +4,7 @@ import { PROJECTS, toProjectSlug } from './data/projects';
 import CasebookHeroSection from './components/CasebookHeroSection';
 import ObservatoryAboutSection from './components/ObservatoryAboutSection';
 import PhosphorWorkSection from './components/PhosphorWorkSection';
-import LanternaServicesSection from './components/LanternaServicesSection';
+import ChaverseServicesSection from './components/ChaverseServicesSection';
 import SavarraContactSection from './components/SavarraContactSection';
 
 // Professional studio headshot drawn in slow-motion sketch & revealed in the Page 1 Casebook hero
@@ -391,8 +391,8 @@ export default function App() {
         {/* ==================== THIRD PAGE: PHOSPHOR RETRO CRT & 3D PC WORK SHOWCASE ==================== */}
         <PhosphorWorkSection />
 
-        {/* ==================== FOURTH PAGE: LANTERNA GLOW STUDIO SERVICES ==================== */}
-        <LanternaServicesSection onNavigateHref={scrollToHref} />
+        {/* ==================== FOURTH PAGE: CHAVERSE TEAHOUSE WALK SERVICES ==================== */}
+        <ChaverseServicesSection onNavigateHref={scrollToHref} />
 
         {/* ==================== LAST PAGE: SAVARRA WEBGL SLAT CONTACT & FOOTER ==================== */}
         <SavarraContactSection />

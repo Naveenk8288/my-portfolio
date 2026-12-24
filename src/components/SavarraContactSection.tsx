@@ -42,6 +42,105 @@ function handleOpenSocialApp(
 }
 
 /* ============================================================================
+   0b. Authentic Full-Color App Icons (LinkedIn, GitHub, Instagram)
+   ============================================================================ */
+function LinkedInAppIcon({ size = 24 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 28 28"
+      className="shrink-0 rounded-[6px] shadow-[0_2px_8px_rgba(0,0,0,0.28)]"
+      aria-hidden="true"
+    >
+      <rect width="28" height="28" rx="6" fill="#0A66C2" />
+      <circle cx="8.6" cy="8.7" r="1.75" fill="#FFFFFF" />
+      <rect x="7.1" y="11.7" width="3" height="9.4" rx="0.4" fill="#FFFFFF" />
+      <path
+        d="M12.2 11.7h2.85v1.3h.04c.4-.75 1.38-1.55 2.84-1.55 3.04 0 3.6 2 3.6 4.6v5.05h-3v-4.48c0-1.07-.02-2.44-1.49-2.44-1.49 0-1.72 1.16-1.72 2.36v4.56h-3V11.7z"
+        fill="#FFFFFF"
+      />
+    </svg>
+  );
+}
+
+function GitHubAppIcon({ size = 24 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 28 28"
+      className="shrink-0 rounded-[6px] shadow-[0_2px_8px_rgba(0,0,0,0.32)]"
+      aria-hidden="true"
+    >
+      <rect
+        width="28"
+        height="28"
+        rx="6"
+        fill="#181717"
+        stroke="rgba(255,255,255,0.2)"
+        strokeWidth="0.9"
+      />
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M14 5.2c-4.92 0-8.9 3.98-8.9 8.9 0 3.93 2.55 7.26 6.08 8.44.44.08.61-.19.61-.43 0-.21-.01-.91-.01-1.66-2.23.41-2.81-.54-2.99-1.04-.1-.26-.53-1.04-.91-1.25-.31-.17-.75-.58-.01-.59.7-.01 1.2.64 1.37.91.8 1.35 2.08.97 2.59.74.08-.58.31-.97.57-1.19-1.98-.22-4.05-.99-4.05-4.39 0-.97.35-1.77.91-2.39-.09-.22-.4-1.14.09-2.36 0 0 .75-.24 2.45.91.71-.2 1.47-.3 2.23-.3.76 0 1.52.1 2.23.3 1.7-1.16 2.45-.91 2.45-.91.49 1.22.18 2.14.09 2.36.57.62.91 1.41.91 2.39 0 3.41-2.08 4.17-4.06 4.39.32.28.6.81.6 1.65 0 1.19-.01 2.15-.01 2.45 0 .23.17.51.61.43a8.91 8.91 0 0 0 6.07-8.44c0-4.92-3.98-8.9-8.9-8.9z"
+        fill="#FFFFFF"
+      />
+    </svg>
+  );
+}
+
+function InstagramAppIcon({
+  size = 24,
+  idSuffix,
+}: {
+  size?: number;
+  idSuffix: string;
+}) {
+  const gradId = `ig-real-grad-${idSuffix}`;
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 28 28"
+      className="shrink-0 rounded-[6px] shadow-[0_2px_8px_rgba(0,0,0,0.28)]"
+      aria-hidden="true"
+    >
+      <defs>
+        <radialGradient id={gradId} cx="30%" cy="107%" r="150%">
+          <stop offset="0%" stopColor="#FDF497" />
+          <stop offset="10%" stopColor="#FDF497" />
+          <stop offset="45%" stopColor="#FD5949" />
+          <stop offset="68%" stopColor="#D6249F" />
+          <stop offset="100%" stopColor="#285AEB" />
+        </radialGradient>
+      </defs>
+      <rect width="28" height="28" rx="6.5" fill={`url(#${gradId})`} />
+      <rect
+        x="6.2"
+        y="6.2"
+        width="15.6"
+        height="15.6"
+        rx="4.4"
+        fill="none"
+        stroke="#FFFFFF"
+        strokeWidth="1.9"
+      />
+      <circle
+        cx="14"
+        cy="14"
+        r="3.7"
+        fill="none"
+        stroke="#FFFFFF"
+        strokeWidth="1.9"
+      />
+      <circle cx="18.6" cy="9.4" r="1.15" fill="#FFFFFF" />
+    </svg>
+  );
+}
+
+/* ============================================================================
    1. Exact Higgsfield / CloudFront Visual Assets (Savarra §5)
    ============================================================================ */
 const CF =
@@ -642,10 +741,10 @@ export default function SavarraContactSection() {
         ref={darkStageRef}
         className="relative w-full min-h-[92vh] sm:min-h-[96vh] bg-[#120c07] overflow-hidden flex flex-col justify-between"
       >
-        {/* Seamless subtle top blend from Services (#130F2E -> #120c07) */}
+        {/* Seamless subtle top transition from Services cream into dark campfire umber */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-20 z-10 bg-gradient-to-b from-[#130F2E] via-[#130F2E]/45 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-16 z-10 bg-gradient-to-b from-[#120c07] via-[#120c07]/60 to-transparent"
         />
 
         {/* Full-Bleed WebGL Vertical-Slat Canvas (Growing Acacias + Walking Giraffes + Flying Egrets) */}
@@ -806,7 +905,7 @@ export default function SavarraContactSection() {
               Open to hackathons, collaborations and website projects.
             </p>
 
-            {/* Primary Contact Buttons — opens LinkedIn, GitHub & Instagram apps on click */}
+            {/* Primary Contact Buttons — Real App Icons + opens LinkedIn, GitHub & Instagram apps */}
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href={LINKEDIN_URL}
@@ -818,8 +917,9 @@ export default function SavarraContactSection() {
                 }
                 onMouseMove={magnetic.onMouseMove}
                 onMouseLeave={magnetic.onMouseLeave}
-                className="inline-flex items-center justify-center gap-2 h-[46px] px-6 rounded-full bg-[#c9926a] hover:bg-[#b87f56] text-[#120c07] text-[12px] tracking-[0.06em] uppercase transition-colors"
+                className="inline-flex items-center justify-center gap-2.5 h-[48px] pl-3.5 pr-6 rounded-full bg-[#c9926a] hover:bg-[#b87f56] text-[#120c07] text-[12px] tracking-[0.06em] uppercase transition-colors shadow-[0_6px_18px_rgba(41,25,12,0.16)]"
               >
+                <LinkedInAppIcon size={24} />
                 <span>LINKEDIN</span>
                 <span aria-hidden="true">↗</span>
               </a>
@@ -834,8 +934,9 @@ export default function SavarraContactSection() {
                 }
                 onMouseMove={magnetic.onMouseMove}
                 onMouseLeave={magnetic.onMouseLeave}
-                className="inline-flex items-center justify-center gap-2 h-[46px] px-6 rounded-full bg-[#1c120a] hover:bg-[#3a2618] text-[#f0e2d4] text-[12px] tracking-[0.06em] uppercase transition-colors"
+                className="inline-flex items-center justify-center gap-2.5 h-[48px] pl-3.5 pr-6 rounded-full bg-[#1c120a] hover:bg-[#3a2618] text-[#f0e2d4] text-[12px] tracking-[0.06em] uppercase transition-colors shadow-[0_6px_18px_rgba(28,18,10,0.22)]"
               >
+                <GitHubAppIcon size={24} />
                 <span>GITHUB</span>
                 <span aria-hidden="true">↗</span>
               </a>
@@ -850,33 +951,20 @@ export default function SavarraContactSection() {
                 }
                 onMouseMove={magnetic.onMouseMove}
                 onMouseLeave={magnetic.onMouseLeave}
-                className="inline-flex items-center justify-center gap-2 h-[46px] px-6 rounded-full border-[1.5px] border-[#1c120a] bg-transparent hover:bg-[#1c120a] text-[#1c120a] hover:text-[#f0e2d4] text-[12px] tracking-[0.06em] uppercase transition-colors"
+                className="inline-flex items-center justify-center gap-2.5 h-[48px] pl-3.5 pr-6 rounded-full border-[1.5px] border-[#1c120a] bg-[#f6ece2]/75 hover:bg-[#1c120a] text-[#1c120a] hover:text-[#f0e2d4] text-[12px] tracking-[0.06em] uppercase transition-colors shadow-[0_6px_18px_rgba(41,25,12,0.1)]"
               >
-                <svg
-                  viewBox="0 0 24 24"
-                  className="w-4 h-4 shrink-0"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.9"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-                </svg>
+                <InstagramAppIcon size={24} idSuffix="btn" />
                 <span>INSTAGRAM</span>
                 <span aria-hidden="true">↗</span>
               </a>
             </div>
           </div>
 
-          {/* Right Savarra 3-Card Asymmetric Cluster (Real LinkedIn, GitHub & Instagram App Photos) */}
+          {/* Right Savarra 3-Card Asymmetric Cluster (Real LinkedIn, GitHub & Instagram App Photos + Official App Icon Badges) */}
           <div className="w-full lg:w-[660px] shrink-0">
             {/* Desktop Overlapping Mockup Layout / Mobile Clean Responsive Stack */}
             <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:block lg:h-[520px] gap-4">
-              {/* Card 1: Top-Center-Left (LinkedIn Real App Photo) */}
+              {/* Card 1: Top-Center-Left (LinkedIn Real App Photo + Official App Icon) */}
               <a
                 href={LINKEDIN_URL}
                 target="_blank"
@@ -897,6 +985,9 @@ export default function SavarraContactSection() {
                 }}
               >
                 <div className="absolute inset-0 bg-gradient-to-t from-[#120c07]/85 via-[#120c07]/22 to-transparent" />
+                <div className="absolute left-4 top-4 z-10 p-1 rounded-[11px] bg-black/25 backdrop-blur-sm border border-white/20">
+                  <LinkedInAppIcon size={36} />
+                </div>
                 <div className="absolute left-5 bottom-4 right-16 text-[#f0e2d4]">
                   <div className="text-[12px] tracking-[0.08em] uppercase">
                     LINKEDIN
@@ -913,7 +1004,7 @@ export default function SavarraContactSection() {
                 </span>
               </a>
 
-              {/* Card 2: Top-Right (GitHub Real App Photo) */}
+              {/* Card 2: Top-Right (GitHub Real App Photo + Official App Icon) */}
               <a
                 href={GITHUB_URL}
                 target="_blank"
@@ -934,6 +1025,9 @@ export default function SavarraContactSection() {
                 }}
               >
                 <div className="absolute inset-0 bg-gradient-to-t from-[#120c07]/85 via-[#120c07]/22 to-transparent" />
+                <div className="absolute left-3.5 top-3.5 z-10 p-1 rounded-[10px] bg-black/35 backdrop-blur-sm border border-white/20">
+                  <GitHubAppIcon size={32} />
+                </div>
                 <div className="absolute left-4 bottom-3.5 right-14 text-[#f0e2d4]">
                   <div className="text-[11.5px] tracking-[0.08em] uppercase">
                     GITHUB
@@ -950,7 +1044,7 @@ export default function SavarraContactSection() {
                 </span>
               </a>
 
-              {/* Card 3: Lower-Right (Instagram Real App Photo) */}
+              {/* Card 3: Lower-Right (Instagram Real App Photo + Official App Icon) */}
               <a
                 href={INSTAGRAM_URL}
                 target="_blank"
@@ -977,6 +1071,9 @@ export default function SavarraContactSection() {
                       'linear-gradient(180deg, rgba(18,12,7,0.06) 0%, rgba(18,12,7,0.22) 45%, rgba(18,12,7,0.86) 76%, rgba(18,12,7,0.96) 100%)',
                   }}
                 />
+                <div className="absolute left-4 top-4 z-10 p-1 rounded-[11px] bg-black/25 backdrop-blur-sm border border-white/25">
+                  <InstagramAppIcon size={34} idSuffix="card" />
+                </div>
                 <div className="absolute left-5 bottom-4 right-16 text-[#f0e2d4]">
                   <div className="text-[12px] tracking-[0.08em] uppercase drop-shadow-[0_1px_6px_rgba(0,0,0,0.65)]">
                     INSTAGRAM

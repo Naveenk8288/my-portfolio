@@ -833,6 +833,93 @@ body {
 }
 
 /* --------------------------------------------------------------------------
+   Fourth Page: Chaverse Teahouse Walk & Washi Editorial UI (Services)
+   -------------------------------------------------------------------------- */
+.chaverse-section .chaverse-serif,
+.chaverse-section .chaverse-serif * {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+@keyframes chaverseInkWipe {
+  0% {
+    opacity: 0.92;
+    transform: translateX(-105%) skewX(-6deg);
+  }
+  45% {
+    opacity: 0.96;
+    transform: translateX(0%) skewX(-3deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(108%) skewX(-6deg);
+  }
+}
+
+.chaverse-ink-wipe {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(16, 11, 8, 0.86) 18%,
+    #0e0906 50%,
+    rgba(16, 11, 8, 0.86) 82%,
+    transparent 100%
+  );
+  animation: chaverseInkWipe 740ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes chaverseFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chaverse-fade-in {
+  animation: chaverseFadeIn 540ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes chaversePetalDrift {
+  0% {
+    transform: translate3d(0, -10px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.75;
+  }
+  82% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(42px, 110px, 0) rotate(135deg);
+    opacity: 0;
+  }
+}
+
+.chaverse-petal {
+  animation: chaversePetalDrift 10s ease-in-out infinite;
+}
+
+@keyframes chaverseSteam {
+  0%,
+  100% {
+    opacity: 0.14;
+    transform: translateY(2px);
+  }
+  50% {
+    opacity: 0.42;
+    transform: translateY(-5px);
+  }
+}
+
+.chaverse-steam {
+  animation: chaverseSteam 3.8s ease-in-out infinite;
+}
+
+/* --------------------------------------------------------------------------
    Fourth Page: Lanterna Dark Studio Glow UI (Services)
    -------------------------------------------------------------------------- */
 .lanterna-section,
@@ -1036,6 +1123,10 @@ body {
     scroll-behavior: auto;
   }
 
+  .chaverse-ink-wipe,
+  .chaverse-fade-in,
+  .chaverse-petal,
+  .chaverse-steam,
   .phosphor-grain,
   .phosphor-scanlines,
   .phosphor-flicker,
